@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChillyJam 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Russo+One&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="weather" aria-hidden="true"></canvas>
+
+  <!-- ===== Навигация ===== -->
+  <header class="topbar">
+    <a href="#top" class="topbar__brand">ChillyJam</a>
+    <nav class="topbar__nav" aria-label="Основна навигация">
+      <a class="chili chili--sm" href="#kak">
+        <span class="chili__imgs" aria-hidden="true">
+          <img class="s-idle" src="ButtonChiliIdle.png" alt="">
+          <img class="s-hover" src="BeforeBittenChiliButton.png" alt="">
+          <img class="s-press" src="PressedChili.png" alt="">
+          <img class="s-bitten" src="ButtonChiliBittenPressed.png" alt="">
+        </span>
+        <span class="chili__label">Как протича</span>
+      </a>
+      <a class="chili chili--sm" href="#uiutno">
+        <span class="chili__imgs" aria-hidden="true">
+          <img class="s-idle" src="ButtonChiliIdle.png" alt="">
+          <img class="s-hover" src="BeforeBittenChiliButton.png" alt="">
+          <img class="s-press" src="PressedChili.png" alt="">
+          <img class="s-bitten" src="ButtonChiliBittenPressed.png" alt="">
+        </span>
+        <span class="chili__label">Какво те чака</span>
+      </a>
+      <a class="chili chili--sm" href="#kude">
+        <span class="chili__imgs" aria-hidden="true">
+          <img class="s-idle" src="ButtonChiliIdle.png" alt="">
+          <img class="s-hover" src="BeforeBittenChiliButton.png" alt="">
+          <img class="s-press" src="PressedChili.png" alt="">
+          <img class="s-bitten" src="ButtonChiliBittenPressed.png" alt="">
+        </span>
+        <span class="chili__label">Къде</span>
+      </a>
+      <a class="chili chili--sm" href="#vuprosi">
+        <span class="chili__imgs" aria-hidden="true">
+          <img class="s-idle" src="ButtonChiliIdle.png" alt="">
+          <img class="s-hover" src="BeforeBittenChiliButton.png" alt="">
+          <img class="s-press" src="PressedChili.png" alt="">
+          <img class="s-bitten" src="ButtonChiliBittenPressed.png" alt="">
+        </span>
+        <span class="chili__label">Въпроси</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+      <!-- чушки, които от време на време изскачат от преспата (пълни се от script.js) -->
+      <div class="hero__flyers" aria-hidden="true"></div>
+
+      <!-- снежна преспа със забити чушки -->
+      <div class="hero__drift" aria-hidden="true">
+        <img class="stuck stuck--1" src="ButtonChiliIdle.png" alt="">
+        <img class="stuck stuck--2" src="ButtonChiliHot.png" alt="">
+        <img class="stuck stuck--3" src="PressedChili.png" alt="">
+        <img class="stuck stuck--4" src="ButtonChiliIdle.png" alt="">
+        <svg class="hero__snow" viewBox="0 0 1440 170" preserveAspectRatio="none">
+          <path d="M0 170V92C90 60 170 52 260 74s150 46 250 28 150-62 260-58 160 50 250 54 140-34 230-50 130 2 200 18v112z" fill="#e3f0fb"/>
+          <path d="M0 170V112C110 84 200 82 300 100s170 40 270 22 170-58 280-50 150 46 250 46 160-34 250-40 70 6 90 10v80z" fill="#fff"/>
+          <path d="M120 112c40-10 80-10 120 0M620 84c50-12 100-10 150 4M1080 104c40-12 80-12 120-2" stroke="#c9e3f8" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8"/>
+        </svg>
+      </div>
+
+      <img class="hero__logo" src="FinalLogoTransperant.png" alt="ChillyJam">
+
+      <div class="hero__meta">
+        <div class="chip"><span>Кога</span>5–7 февруари 2027</div>
+        <div class="chip"><span>Къде</span>Tech Arena, ТУ – София</div>
+        <div class="chip"><span>Вход</span>Безплатен</div>
+      </div>
+
+      <div class="countdown" id="countdown" aria-live="polite">
+        <div class="countdown__cell"><span class="countdown__num" data-unit="d">00</span><span class="countdown__lbl">дни</span></div>
+        <div class="countdown__cell"><span class="countdown__num" data-unit="h">00</span><span class="countdown__lbl">часа</span></div>
+        <div class="countdown__cell"><span class="countdown__num" data-unit="m">00</span><span class="countdown__lbl">минути</span></div>
+        <div class="countdown__cell"><span class="countdown__num" data-unit="s">00</span><span class="countdown__lbl">секунди</span></div>
+      </div>
+      <p class="countdown__caption" id="countdown-caption">до старта на джама</p>
+
+      <button type="button" class="chili chili--hot chili--lg" data-open-reg>
+        <span class="chili__imgs" aria-hidden="true">
+          <img class="s-idle" src="ButtonChiliIdle.png" alt="">
+          <img class="s-hover" src="ButtonChiliHot.png" alt="">
+          <img class="s-press" src="PressedChili.png" alt="">
+          <img class="s-bitten" src="ButtonChiliBittenPressed.png" alt="">
+        </span>
+        <span class="chili__label">Регистрирай отбор</span>
+      </button>
+    </section>
+
+    <!-- ===== Числата ===== -->
+    <section class="stats" aria-label="Джамът в числа">
+      <div class="stat"><b>3</b><span>дни</span></div>
+      <div class="stat"><b>2–5</b><span>души в отбор</span></div>
+      <div class="stat"><b>~40</b><span>отбора</span></div>
+      <div class="stat"><b>6–12</b><span>ментори</span></div>
+      <div class="stat"><b>4</b><span>в журито</span></div>
+    </section>
+
+    <!-- ===== Как протича ===== -->
+    <section class="section" id="kak">
+      <h2 class="section__title">Как протича</h2>
+      <p class="section__lead">Три дни, всеки със свой характер.</p>
+      <div class="cards cards--center">
+        <article class="card day-card">
+          <div class="day-card__num">05</div>
+          <div class="card__day">Петък · февруари</div>
+          <h3>Старт и тема</h3>
+          <p>Откриване, обявяване на темата и първите идеи на бялата дъска.</p>
+        </article>
+        <article class="card day-card">
+          <div class="day-card__num">06</div>
+          <div class="card__day">Събота · февруари</div>
+          <h3>Разработка</h3>
+          <p>Цял ден работа с отбора. Ментори наоколо, чай и закуски на масата.</p>
+        </article>
+        <article class="card day-card">
+          <div class="day-card__num">07</div>
+          <div class="card__day">Неделя · февруари</div>
+          <h3>Фестивал</h3>
+          <p>Всички играят игрите на всички, гласуват и награждаваме най-добрите.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Какво те чака ===== -->
+    <section class="section" id="uiutno">
+      <h2 class="section__title">Какво те чака</h2>
+      <p class="section__lead">Уютно място да създадеш нещо свое.</p>
+      <div class="cozy">
+        <img class="cozy__mug" src="MugTransperant.png" alt="" aria-hidden="true">
+      <div class="perks">
+        <div class="perk"><b>Храна и вода</b><small>осигурени на място</small></div>
+        <div class="perk"><b>Ментори</b><small>помагат, когато закъсаш</small></div>
+        <div class="perk"><b>Награди</b><small>за най-добрите игри</small></div>
+        <div class="perk"><b>Нови хора</b><small>от различни училища</small></div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ===== Къде ===== -->
+    <section class="section" id="kude">
+      <h2 class="section__title">Къде</h2>
+      <p class="section__lead">На топло, в Студентски град.</p>
+      <div class="where">
+        <div class="where__info">
+          <h3>Tech Arena</h3>
+          <p>Технически университет – София<br>бул. „Св. Климент Охридски“ 8, София</p>
+          <ul class="where__list">
+            <li>Метро и автобуси до Студентски град</li>
+            <li>Петък следобед – неделя следобед</li>
+            <li>Маси и места за сядане осигурява ТУ</li>
+            <li>Нощувките са грижа на участниците или техните училища</li>
+          </ul>
+          <a class="where__link" href="https://www.openstreetmap.org/?mlat=42.6570&mlon=23.3553#map=16/42.6570/23.3553" target="_blank" rel="noopener">Отвори в карта →</a>
+        </div>
+        <div class="map">
+          <!-- нарисувана карта — остава, ако няма интернет -->
+          <svg viewBox="0 0 560 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="560" height="320" fill="#eaf4fc"/>
+            <path d="M-10 250C120 200 200 300 330 240S520 150 580 190V330H-10z" fill="#ddeef8"/>
+            <path d="M-10 90L580 150M140 -10L210 330M400 -10L360 330M-10 210L580 60" stroke="#fff" stroke-width="14" fill="none"/>
+            <path d="M-10 90L580 150" stroke="#c9e3f8" stroke-width="5" fill="none"/>
+            <rect x="235" y="150" width="96" height="58" rx="8" fill="#fff" stroke="#93c3ea" stroke-width="2"/>
+            <path d="M283 96c-17 0-30 13-30 29 0 22 30 47 30 47s30-25 30-47c0-16-13-29-30-29z" fill="#d40f3c"/><circle cx="283" cy="125" r="10" fill="#fff"/>
+            <text x="283" y="232" text-anchor="middle" font-family="Rubik, Arial" font-weight="700" font-size="15" fill="#1b2f4b">Tech Arena</text>
+            <text x="470" y="290" text-anchor="middle" font-family="Rubik, Arial" font-size="12" fill="#4a607e">Студентски град</text>
+          </svg>
+          <iframe title="Карта – Tech Arena, ТУ София" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=23.3443%2C42.6515%2C23.3663%2C42.6625&layer=mapnik&marker=42.6570%2C23.3553"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Чести въпроси ===== -->
+    <section class="section" id="vuprosi">
+      <h2 class="section__title">Чести въпроси</h2>
+      <p class="section__lead">Ако не намериш отговор тук, пиши ни.</p>
+      <div class="faq">
+        <details open><summary>Трябва ли ми опит с игри?</summary><p>Не. Достатъчно е желание — в отбора има място за програмисти, художници, дизайнери и хора със слух за звук.</p></details>
+        <details><summary>Как се записва отбор?</summary><p>Съберете се предварително — от 2 до 5 души. Капитанът регистрира целия отбор наведнъж с имената и имейлите на всички.</p></details>
+        <details><summary>Какво да нося?</summary><p>Лаптоп, зарядно, слушалки, разклонител и подписана декларация. Ако имаш — мишка, таблет за рисуване или контролер.</p></details>
+        <details><summary>Колко струва?</summary><p>Участието е безплатно. Храната и водата по време на събитието са осигурени.</p></details>
+        <details><summary>Има ли нощувка?</summary><p>Не. Работим през деня, а вечер всеки се прибира. Организаторите не осигуряват настаняване.</p></details>
+      </div>
+    </section>
+
+    <!-- ===== Правила ===== -->
+    <section class="section" id="rules">
+      <h2 class="section__title">Правила</h2>
+      <ol class="rules">
+        <li><strong>Играта се прави по време на джама.</strong> Можеш да ползваш готови енджини, библиотеки и шаблони — но не и предварително направена игра.</li>
+        <li><strong>Следвай темата.</strong> Как ще я изтълкуваш — зависи изцяло от теб.</li>
+        <li><strong>Чужди асети — само с лиценз.</strong> Посочи източниците на всичко, което не си направил сам.</li>
+        <li><strong>Предай навреме.</strong> На фестивала се показва версията, предадена до края на работното време.</li>
+        <li><strong>Бъди готин.</strong> Без обиди, тормоз и неподходящо съдържание. Студено е само навън.</li>
+      </ol>
+    </section>
+
+    <!-- ===== Партньори ===== -->
+    <section class="section" id="partniori">
+      <h2 class="section__title">С подкрепата на</h2>
+      <p class="section__lead">Тук ще застанат партньорите и спонсорите.</p>
+      <div class="logos">
+        <div class="logo-ph"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#e6f3fd"/><path d="M11 27l9-15 9 15z" fill="#1b2f4b"/></svg><div>Партньор 1<small>примерно лого</small></div></div>
+        <div class="logo-ph"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#c9e3f8"/><circle cx="20" cy="20" r="9" fill="none" stroke="#4a8fc7" stroke-width="4"/></svg><div>Партньор 2<small>примерно лого</small></div></div>
+        <div class="logo-ph"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#fde0e6"/><rect x="11" y="11" width="18" height="18" rx="4" fill="#d40f3c"/></svg><div>Партньор 3<small>примерно лого</small></div></div>
+        <div class="logo-ph"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#e3f3df"/><path d="M10 22h20M20 12v20" stroke="#4f8a45" stroke-width="5" stroke-linecap="round"/></svg><div>Партньор 4<small>примерно лого</small></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <h4>Организатор</h4>
+    <div class="logos logos--big">
+      <div class="logo-ph"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#1b2f4b"/><text x="20" y="26" text-anchor="middle" font-family="Arial" font-weight="700" font-size="15" fill="#fff">ТУ</text></svg><div>ТУ – София<small>примерно лого</small></div></div>
+    </div>
+    <h4>Организационен екип</h4>
+    <div class="logos">
+      <div class="logo-ph"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#4a8fc7"/><text x="20" y="25" text-anchor="middle" font-family="Arial" font-weight="700" font-size="11" fill="#fff">ТУЕС</text></svg><div>ТУЕС<small>примерно лого</small></div></div>
+      <div class="logo-ph"><img class="logo-ph__img" src="AtanasoffCat.png" alt=""><div>Atanasoff__</div></div>
+    </div>
+    <p class="footer__contact">Въпроси? <a href="mailto:chilliyjam@gmail.com">chilliyjam@gmail.com</a> · <a href="#rules">Регламент</a> · <a href="https://www.instagram.com/chilly._jam/" target="_blank" rel="noopener">Instagram</a></p>
+    <p class="footer__name">ChillyJam 2027</p>
+  </footer>
+
+  <!-- ===== Регистрация на отбор (само фронтенд — бекендът се закача за формата) ===== -->
+  <dialog id="reg" class="reg" aria-labelledby="regTitle">
+    <div class="reg__head">
+      <h2 id="regTitle">Регистрация на отбор</h2>
+      <button type="button" class="reg__x" data-close aria-label="Затвори">×</button>
+    </div>
+
+    <form id="team" class="reg__form">
+      <div class="row">
+        <label class="field">Име на отбора<input name="teamName" required placeholder="Люти чушки"></label>
+        <label class="field">Училище<input name="school" required placeholder="Училището на отбора"></label>
+      </div>
+      <div class="row">
+        <label class="field">Капитан<input name="captain" required placeholder="Име и фамилия" autocomplete="name"></label>
+        <label class="field">Имейл на капитана<input name="captainEmail" type="email" required placeholder="captain@example.com" autocomplete="email"></label>
+      </div>
+      <div class="row">
+        <label class="field">Брой членове<select name="size"><option>2</option><option>3</option><option selected>4</option><option>5</option></select></label>
+        <label class="field">С какво ще работите<select name="engine"><option>Unity</option><option>Godot</option><option>Unreal Engine</option><option>Друго</option><option>Още не знаем</option></select></label>
+      </div>
+      <label class="field">Останалите членове<textarea name="members" rows="3" required placeholder="Име, клас и имейл — по един човек на ред"></textarea></label>
+      <label class="field">Хранителни особености <em>(по желание)</em><input name="diet" placeholder="напр. вегетарианец, алергии"></label>
+      <label class="check"><input type="checkbox" required>Всички членове са запознати с регламента и ще донесат подписана декларация.</label>
+      <button type="submit" class="chili chili--hot chili--md">
+        <span class="chili__imgs" aria-hidden="true">
+          <img class="s-idle" src="ButtonChiliIdle.png" alt="">
+          <img class="s-hover" src="ButtonChiliHot.png" alt="">
+          <img class="s-press" src="PressedChili.png" alt="">
+          <img class="s-bitten" src="ButtonChiliBittenPressed.png" alt="">
+        </span>
+        <span class="chili__label">Запиши отбора</span>
+      </button>
+    </form>
+
+    <div class="reg__done" hidden>
+      <h2>Готово!</h2>
+      <p>Отборът е записан. Капитанът ще получи потвърждение по имейл.</p>
+      <button type="button" class="chili chili--md" data-close>
+        <span class="chili__imgs" aria-hidden="true">
+          <img class="s-idle" src="ButtonChiliIdle.png" alt="">
+          <img class="s-hover" src="BeforeBittenChiliButton.png" alt="">
+          <img class="s-press" src="PressedChili.png" alt="">
+          <img class="s-bitten" src="ButtonChiliBittenPressed.png" alt="">
+        </span>
+        <span class="chili__label">Затвори</span>
+      </button>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

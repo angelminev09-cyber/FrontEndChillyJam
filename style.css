@@ -1,0 +1,871 @@
+/* ============ ChillyJam — люто/студено ============ */
+:root {
+  --red: #d40f3c;
+  --red-deep: #8e0a2e;
+  --orange: #e2550c;
+  --ice-0: #f7fbff;
+  --ice-1: #e6f3fd;
+  --ice-2: #c9e3f8;
+  --ice-3: #93c3ea;
+  --ink: #1b2f4b;
+  --ink-soft: #4a607e;
+  --radius: 22px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Rubik", system-ui, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 80% 45% at 50% 115%, rgba(226, 85, 12, .28), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% -10%, #ffffff, transparent 70%),
+    linear-gradient(180deg, var(--ice-0) 0%, var(--ice-1) 45%, var(--ice-2) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#weather {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+main, .topbar, .footer { position: relative; z-index: 1; }
+
+/* ---------- Topbar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .25rem 2rem;
+  background: rgba(247, 251, 255, .72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(147, 195, 234, .45);
+}
+
+.topbar__brand {
+  font-family: "Russo One", "Rubik", sans-serif;
+  font-size: 1.45rem;
+  color: var(--red);
+  text-decoration: none;
+  text-shadow: 0 -2px 0 #fff, 2px 3px 0 rgba(147, 195, 234, .8);
+}
+
+/* Ледени висулки под лентата */
+.topbar::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 100%;
+  height: 16px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='16' viewBox='0 0 120 16'%3E%3Cpath d='M0 0h120v2c-4 0-5 3-7 9-2-6-3-9-7-9s-5 4-6 13c-1-9-3-13-7-13s-5 3-7 7c-2-4-3-7-7-7s-5 5-6 11c-1-6-3-11-7-11s-5 3-6 6c-1-3-3-6-7-6s-5 4-6 10c-1-6-3-10-7-10s-5 3-7 8C18 5 17 2 13 2S8 6 7 14C6 6 4 2 0 2z' fill='%23f2f8fe' fill-opacity='.95'/%3E%3C/svg%3E") repeat-x;
+  filter: drop-shadow(0 2px 1px rgba(147, 195, 234, .6));
+}
+
+.topbar__nav {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+}
+
+/* ---------- Chili buttons ---------- */
+.chili {
+  --w: 260px;
+  position: relative;
+  display: inline-block;
+  width: var(--w);
+  aspect-ratio: 400 / 240;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-decoration: none;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .2s cubic-bezier(.3, 1.6, .5, 1), filter .2s;
+  filter: drop-shadow(0 8px 10px rgba(142, 10, 46, .18));
+}
+.chili--sm { --w: 140px; }
+.chili--lg { --w: 300px; }
+
+.chili__imgs img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 37.5%;
+  opacity: 0;
+  transition: opacity .1s;
+  pointer-events: none;
+  user-select: none;
+}
+.chili .s-idle { opacity: 1; }
+
+.chili__label {
+  position: absolute;
+  left: 17%;
+  right: 8%;
+  top: 36%;
+  bottom: 14%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  font-weight: 900;
+  font-size: calc(var(--w) * .078);
+  line-height: 1.05;
+  letter-spacing: .01em;
+  text-shadow: 0 2px 0 rgba(80, 0, 20, .55), 0 0 10px rgba(80, 0, 20, .35);
+  pointer-events: none;
+  transition: opacity .15s, transform .15s;
+}
+.chili--sm .chili__label { font-size: calc(var(--w) * .1); }
+
+.chili:focus-visible {
+  outline: 3px dashed var(--ice-3);
+  outline-offset: 4px;
+  border-radius: 40px;
+}
+
+/* Всички чушки: Idle → посочване → натискане → отхапване.
+   Регистрацията (chili--hot) при посочване е „гореща", останалите — леко извити. */
+.chili:hover { transform: translateY(-3px) rotate(-2deg); }
+.chili:hover .s-idle { opacity: 0; }
+.chili:hover .s-hover { opacity: 1; animation: wobble .6s ease-in-out infinite; }
+.chili--hot:hover { filter: drop-shadow(0 10px 14px rgba(226, 85, 12, .35)); }
+.chili--hot:hover .s-hover { animation: sizzle .35s ease-in-out infinite; }
+
+.chili:active { transform: translateY(1px) scale(.96); }
+.chili:active .s-idle,
+.chili:active .s-hover { opacity: 0; animation: none; }
+.chili:active .s-press { opacity: 1; }
+.chili:active .chili__label { transform: translateY(1px); }
+
+.chili.is-bitten { transform: none; }
+.chili.is-bitten .s-idle,
+.chili.is-bitten .s-hover,
+.chili.is-bitten .s-press { opacity: 0; animation: none; }
+.chili.is-bitten .s-bitten { opacity: 1; animation: chomp .35s ease-out; }
+.chili.is-bitten .chili__label { opacity: 0; transform: scale(.7); }
+
+@keyframes sizzle {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  25% { transform: translateX(-1px) rotate(-.6deg); }
+  75% { transform: translateX(1px) rotate(.6deg); }
+}
+@keyframes wobble {
+  0%, 100% { transform: rotate(0); }
+  30% { transform: rotate(-2.5deg); }
+  70% { transform: rotate(2.5deg); }
+}
+@keyframes chomp {
+  0% { transform: translateX(6px) scale(1.06); }
+  40% { transform: translateX(-4px) scale(.96); }
+  100% { transform: none; }
+}
+
+.crumb {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 40% 60% 50% 50%;
+  background: var(--red);
+  pointer-events: none;
+  animation: crumb .7s ease-out forwards;
+  z-index: 2;
+}
+.crumb--seed { background: #f1ecd4; width: 6px; height: 9px; border-radius: 50%; }
+@keyframes crumb {
+  to {
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rot));
+    opacity: 0;
+  }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem 1.5rem 150px;          /* място за преспата */
+  position: relative;
+  overflow: hidden;
+}
+.hero > :not(.hero__flyers):not(.hero__drift) { position: relative; z-index: 3; }
+
+/* Снежна преспа със забити чушки и топло сияние зад нея */
+.hero__drift {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 190px;
+  z-index: 2;
+  pointer-events: none;
+}
+.hero__drift::before {                  /* сиянието */
+  content: "";
+  position: absolute;
+  left: 10%; right: 10%; bottom: 40px;
+  height: 160px;
+  background: radial-gradient(ellipse at 50% 100%, rgba(226, 85, 12, .35), rgba(212, 15, 60, .12) 45%, transparent 70%);
+  filter: blur(6px);
+}
+.hero__snow {
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%; height: 150px;
+  filter: drop-shadow(0 -4px 8px rgba(147, 195, 234, .45));
+}
+.stuck {
+  position: absolute;
+  width: 150px;
+  bottom: 30px;
+  filter: drop-shadow(0 6px 6px rgba(142, 10, 46, .2));
+}
+.stuck--1 { left: 6%;  transform: rotate(62deg); bottom: 40px; }
+.stuck--2 { left: 27%; transform: rotate(108deg) scale(.85); bottom: 22px; }
+.stuck--3 { right: 24%; transform: rotate(74deg) scale(.9); bottom: 26px; }
+.stuck--4 { right: 5%; transform: rotate(118deg); bottom: 34px; width: 140px; }
+
+/* Изскачащи чушки (добавят се от script.js) */
+.hero__flyers {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.flyer {
+  position: absolute;
+  left: 0; top: 0;
+  width: 120px;
+  will-change: transform;
+  filter: drop-shadow(0 8px 8px rgba(142, 10, 46, .2));
+}
+
+.hero__logo {
+  width: min(780px, 112vw, 44vh * 1.76);
+  height: auto;
+  margin: -2.2rem 0 -1.6rem;            /* PNG-то има прозрачни полета */
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .8rem;
+  margin: 0 0 1.8rem;
+}
+.chip {
+  padding: .55rem 1.1rem .6rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .8);
+  border: 2px dashed var(--ice-3);
+  font-weight: 900;
+  font-size: 1rem;
+  color: var(--ink);
+  box-shadow: 0 4px 12px rgba(147, 195, 234, .35);
+  text-align: left;
+}
+.chip span {
+  display: block;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+/* ---------- Числата ---------- */
+.stats {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0;
+  max-width: 1080px;
+  margin: -55px auto 0;
+  z-index: 4;
+  padding: 1.6rem 1rem;
+  border-radius: 30px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(255, 120, 140, .5), transparent 50%),
+    linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
+  box-shadow: 0 20px 40px rgba(142, 10, 46, .28), inset 0 -6px 0 rgba(0, 0, 0, .12);
+}
+.stats::before {                      /* сняг върху лентата */
+  content: "";
+  position: absolute;
+  top: -10px; left: 24px; right: 24px;
+  height: 22px;
+  border-radius: 22px 22px 16px 16px;
+  background:
+    radial-gradient(circle at 8% 100%, #fff 11px, transparent 12px),
+    radial-gradient(circle at 30% 100%, #fff 14px, transparent 15px),
+    radial-gradient(circle at 63% 100%, #fff 12px, transparent 13px),
+    radial-gradient(circle at 88% 100%, #fff 13px, transparent 14px),
+    #fff;
+  box-shadow: 0 4px 0 rgba(147, 195, 234, .7);
+}
+.stat {
+  flex: 1 1 150px;
+  padding: .6rem 1rem;
+  text-align: center;
+}
+.stat + .stat { border-left: 2px dashed rgba(255, 255, 255, .35); }
+.stat b {
+  display: block;
+  font-family: "Fredoka", "Rubik", sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.2rem, 4.8vw, 3.1rem);
+  line-height: 1;
+  text-shadow: 0 3px 0 rgba(80, 0, 20, .35);
+}
+.stat span {
+  display: block;
+  margin-top: .3rem;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  opacity: .9;
+}
+
+/* Countdown — ледени кубчета */
+.countdown {
+  display: flex;
+  gap: clamp(.5rem, 2vw, 1.1rem);
+}
+.countdown__cell {
+  position: relative;
+  width: clamp(70px, 16vw, 110px);
+  padding: .9rem 0 .7rem;
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(255,255,255,.95), rgba(201,227,248,.75));
+  border: 1px solid rgba(255, 255, 255, .9);
+  box-shadow:
+    inset 0 -6px 12px rgba(147, 195, 234, .45),
+    inset 0 4px 8px rgba(255, 255, 255, .9),
+    0 10px 20px rgba(27, 47, 75, .12);
+}
+.countdown__cell::before {          /* отблясък върху леда */
+  content: "";
+  position: absolute;
+  top: 8px; left: 12px;
+  width: 30%; height: 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .95);
+}
+.countdown__num {
+  display: block;
+  font-family: "Fredoka", "Rubik", sans-serif;
+  font-size: clamp(2rem, 5.5vw, 3rem);
+  font-weight: 700;
+  color: var(--red);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.countdown__lbl {
+  display: block;
+  margin-top: .3rem;
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--ink-soft);
+}
+.countdown__caption {
+  margin: .8rem 0 1.4rem;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+/* ---------- Sections ---------- */
+.section {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 5rem 1.5rem;
+  scroll-margin-top: 70px;
+}
+
+/* Заглавия в духа на логото: скрипт, червено, сняг отгоре и леден отблясък */
+.section__title {
+  text-align: center;
+  font-family: "Russo One", "Rubik", sans-serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 4.6vw, 3rem);
+  line-height: 1.1;
+  margin: 0 0 .6rem;
+  color: var(--red);
+  text-shadow:
+    0 -3px 0 #fff,
+    0 -4px 6px rgba(255, 255, 255, .9),
+    3px 4px 0 rgba(147, 195, 234, .75),
+    0 10px 24px rgba(142, 10, 46, .18);
+}
+
+.section__lead {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 2.5rem;
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+/* Карти */
+.cards {
+  --gap: 1.6rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+}
+.card { padding: 1.8rem 1.5rem 1.5rem; }
+@media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px)  { .cards { grid-template-columns: 1fr; } }
+
+/* 3 карти: в ред на широк екран; иначе 2 + 1, като последната стои в средата */
+.cards--center {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.cards--center .card {
+  flex: 1 1 240px;
+  max-width: calc(50% - var(--gap) / 2);
+}
+@media (max-width: 560px) { .cards--center .card { max-width: 100%; } }
+.card h3 { margin: .5rem 0 .4rem; font-size: 1.3rem; color: var(--red-deep); }
+.card p { margin: 0; line-height: 1.55; color: var(--ink-soft); }
+.card { transition: transform .25s; }
+.card:hover { transform: translateY(-6px) rotate(-.5deg); }
+
+/* Правила */
+.rules {
+  list-style: none;
+  counter-reset: rule;
+  max-width: 760px;
+  margin: 2rem auto 0;
+  padding: 0;
+  display: grid;
+  gap: 1.1rem;
+}
+.rules li {
+  counter-increment: rule;
+  position: relative;
+  padding: 1.2rem 1.4rem 1.2rem 4.6rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.rules li strong { color: var(--ink); }
+.rules li::after {
+  content: counter(rule);
+  position: absolute;
+  left: 1.2rem; top: 50%;
+  transform: translateY(-50%);
+  width: 2.4rem; height: 2.4rem;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  font-weight: 900;
+  color: #fff;
+  background: radial-gradient(circle at 35% 30%, #ff5a78, var(--red) 55%, var(--red-deep));
+  box-shadow: 0 4px 10px rgba(212, 15, 60, .35);
+}
+
+.chili--md { --w: 230px; }
+
+/* Ден върху картата в „Как протича" */
+.card__day {
+  margin-top: .8rem;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #4a8fc7;
+}
+.card__day + h3 { margin-top: .2rem; }
+
+/* Голям номер на деня — като ледено кубче с червена цифра */
+.day-card { padding-top: 2.2rem; overflow: visible; }
+.day-card__num {
+  font-family: "Fredoka", "Rubik", sans-serif;
+  font-weight: 700;
+  font-size: 3.8rem;
+  line-height: .9;
+  color: var(--red);
+  text-shadow: 0 -3px 0 #fff, 3px 4px 0 rgba(147, 195, 234, .8);
+}
+.cards--center .day-card:nth-child(1) { transform: rotate(-1.2deg); }
+.cards--center .day-card:nth-child(3) { transform: rotate(1.2deg); }
+.cards--center .day-card:hover { transform: translateY(-6px) rotate(0); }
+
+/* ---------- Какво те чака ---------- */
+.perks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem;
+}
+.perk {
+  position: relative;
+  padding: 1.6rem 1rem 1.4rem;
+  text-align: center;
+  border-radius: 24px;
+  background: linear-gradient(165deg, #fff 0%, var(--ice-1) 60%, var(--ice-2) 100%);
+  border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow:
+    inset 0 -6px 12px rgba(147, 195, 234, .45),
+    inset 0 4px 8px rgba(255, 255, 255, .9),
+    0 12px 26px rgba(27, 47, 75, .1);
+  transition: transform .25s;
+}
+.perk::before {                         /* отблясък върху леда */
+  content: "";
+  position: absolute;
+  top: 10px; left: 16px;
+  width: 26%; height: 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .95);
+}
+.perk:nth-child(odd)  { transform: rotate(-1.5deg); }
+.perk:nth-child(even) { transform: rotate(1.5deg) translateY(8px); }
+.perk:hover { transform: translateY(-4px) rotate(0); }
+.perk b {
+  display: block;
+  font-family: "Russo One", "Rubik", sans-serif;
+  font-weight: 400;
+  font-size: 1.35rem;
+  line-height: 1.1;
+  color: var(--red);
+  text-shadow: 0 -2px 0 #fff, 2px 3px 0 rgba(147, 195, 234, .7);
+}
+.perk small { display: block; margin-top: .35rem; color: var(--ink-soft); font-size: .95rem; }
+
+/* Чашата с чушката-пара до плочките */
+.cozy {
+  display: grid;
+  grid-template-columns: 1fr minmax(200px, 300px);
+  gap: 2.2rem;
+  align-items: center;
+  max-width: 980px;
+  margin: 0 auto;
+}
+.cozy .perks { grid-template-columns: repeat(2, 1fr); }
+.cozy__mug {
+  order: 2;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 90%;
+  filter: drop-shadow(0 18px 18px rgba(142, 10, 46, .18));
+  animation: mug-steam 5s ease-in-out infinite;
+}
+@keyframes mug-steam {
+  0%, 100% { transform: rotate(-1.5deg) translateY(0); }
+  50%      { transform: rotate(1.5deg) translateY(-6px); }
+}
+
+/* ---------- Къде ---------- */
+.where {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 1.6rem;
+  align-items: stretch;
+}
+.where__info { padding: 1.8rem 1.6rem; }
+.where__info h3 {
+  margin: 0 0 .3rem;
+  font-family: "Russo One", "Rubik", sans-serif;
+  font-weight: 400;
+  font-size: 1.7rem;
+  color: var(--red);
+  text-shadow: 0 -2px 0 #fff, 2px 3px 0 rgba(147, 195, 234, .7);
+}
+.where__info p { margin: 0 0 1rem; color: var(--ink-soft); line-height: 1.55; }
+.where__list { list-style: none; margin: 0 0 1.2rem; padding: 0; display: grid; gap: .55rem; color: var(--ink); }
+.where__list li { position: relative; padding-left: 1.3rem; line-height: 1.45; }
+.where__list li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: .45em;
+  width: .6rem; height: .6rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff5a78, var(--red) 60%, var(--red-deep));
+}
+.where__link { color: var(--red); font-weight: 900; text-decoration: none; }
+.where__link:hover { text-decoration: underline; }
+
+.map {
+  position: relative;
+  min-height: 320px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 5px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 14px 30px rgba(27, 47, 75, .1);
+  background: var(--ice-1);
+}
+.map svg, .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* ---------- Чести въпроси ---------- */
+.faq { max-width: 760px; margin: 0 auto; display: grid; gap: .8rem; }
+.faq details { padding: 1rem 1.3rem; border-radius: 18px; }
+.faq summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 700;
+  font-size: 1.08rem;
+  color: var(--ink);
+  align-items: center;
+}
+.faq summary::-webkit-details-marker { display: none; }
+/* Малка чушка: хоризонтална = затворено, вертикална = отворено */
+.faq summary::after {
+  content: "";
+  flex: none;
+  width: 52px; height: 52px;
+  margin: -12px -6px -12px 0;
+  background: url("ButtonChiliIdle.png") center / contain no-repeat;
+  filter: drop-shadow(0 3px 3px rgba(142, 10, 46, .2));
+  transition: transform .35s cubic-bezier(.3, 1.5, .5, 1);
+}
+.faq details[open] summary::after { transform: rotate(90deg); }
+.faq details p { margin: .7rem 0 0; color: var(--ink-soft); line-height: 1.6; }
+
+/* ---------- Лога ---------- */
+.logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+.logo-ph {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  min-width: 170px;
+  padding: .8rem 1.1rem;
+  border-radius: 18px;
+  font-weight: 700;
+  font-size: .95rem;
+  line-height: 1.15;
+  text-align: left;
+  color: var(--ink);
+}
+.logo-ph svg, .logo-ph__img { width: 40px; height: 40px; flex: none; }
+.logo-ph__img { border-radius: 50%; }
+.logo-ph small { display: block; font-weight: 400; font-size: .75rem; color: var(--ink-soft); }
+.logos--big .logo-ph { font-size: 1.05rem; padding: 1rem 1.3rem; }
+.logos--big svg { width: 48px; height: 48px; }
+
+/* Заскрежени панели със „сняг" отгоре, като на логото */
+.card, .rules li, .where__info, .faq details, .logo-ph {
+  position: relative;
+  background: rgba(255, 255, 255, .72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, .95);
+  border-radius: var(--radius);
+  box-shadow: 0 14px 30px rgba(27, 47, 75, .1), inset 0 -4px 0 rgba(147, 195, 234, .35);
+}
+.faq details, .logo-ph { border-radius: 18px; box-shadow: 0 6px 16px rgba(27, 47, 75, .08), inset 0 -3px 0 rgba(147, 195, 234, .3); }
+.card::before, .where__info::before {
+  content: "";
+  position: absolute;
+  top: -9px; left: 14px; right: 14px;
+  height: 20px;
+  border-radius: 20px 20px 14px 14px;
+  background: #fff;
+  box-shadow: 0 3px 0 rgba(147, 195, 234, .55);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  text-align: center;
+  padding: 3.5rem 1rem 3rem;
+  margin-top: 4rem;
+  color: var(--ink-soft);
+  font-weight: 500;
+  background: rgba(255, 255, 255, .82);
+}
+.footer::before {                       /* снежна преспа над долната част */
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 100%;
+  height: 46px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='46' viewBox='0 0 600 46' preserveAspectRatio='none'%3E%3Cpath d='M0 46V30C40 12 80 10 120 22s70 22 110 8 80-30 130-18 70 26 110 20 80-24 130-12v26z' fill='%23ffffff' fill-opacity='.82'/%3E%3C/svg%3E") repeat-x;
+  background-size: 600px 46px;
+}
+.footer__name {
+  margin: .4rem 0 0;
+  font-family: "Russo One", "Rubik", sans-serif;
+  font-size: 1.25rem;
+  color: var(--red);
+}
+.footer h4 {
+  margin: 0 0 .9rem;
+  font-size: .78rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.footer .logos + h4 { margin-top: 1.8rem; }
+.footer__contact { margin: 2rem 0 .6rem; }
+.footer a { color: var(--red); font-weight: 700; text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+
+/* ---------- Прозорец за регистрация ---------- */
+.reg {
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .95);
+  border-radius: 28px;
+  color: var(--ink);
+  background: linear-gradient(170deg, #fff 0%, var(--ice-0) 40%, var(--ice-1) 100%);
+  box-shadow: 0 30px 80px rgba(27, 47, 75, .35), inset 0 -6px 0 rgba(147, 195, 234, .35);
+  overflow: auto;
+}
+.reg::backdrop { background: rgba(27, 47, 75, .45); backdrop-filter: blur(4px); }
+.reg[open] { animation: reg-in .25s ease-out; }
+@keyframes reg-in { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+
+.reg__head { display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 1.6rem 0; }
+.reg__head h2, .reg__done h2 {
+  margin: 0;
+  font-family: "Russo One", "Rubik", sans-serif;
+  font-weight: 400;
+  font-size: 1.7rem;
+  line-height: 1.1;
+  color: var(--red);
+  text-shadow: 0 -2px 0 #fff, 2px 3px 0 rgba(147, 195, 234, .7);
+}
+.reg__x {
+  width: 2.4rem; height: 2.4rem;
+  border: 0; border-radius: 50%;
+  font-size: 1.6rem; line-height: 1;
+  cursor: pointer;
+  color: var(--ink-soft);
+  background: var(--ice-1);
+}
+.reg__x:hover { background: var(--ice-2); }
+
+.reg__form { display: grid; gap: .9rem; padding: 1.2rem 1.6rem 1.4rem; }
+.reg__form[hidden], .reg__done[hidden] { display: none; }
+.reg__form .chili { justify-self: center; margin-top: .2rem; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+.field { display: grid; gap: .35rem; font-size: .85rem; font-weight: 700; color: var(--ink); }
+.field em { font-weight: 400; font-style: normal; color: var(--ink-soft); }
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: .65rem .8rem;
+  font: 400 1rem "Rubik", system-ui, sans-serif;
+  color: var(--ink);
+  background: rgba(255, 255, 255, .95);
+  border: 2px solid var(--ice-2);
+  border-radius: 12px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none;
+  border-color: var(--red);
+  box-shadow: 0 0 0 4px rgba(212, 15, 60, .15);
+}
+.field .is-invalid, .field input.is-invalid { border-color: var(--orange); background: #fff6f0; }
+.check { display: flex; gap: .55rem; align-items: start; font-size: .85rem; font-weight: 500; color: var(--ink-soft); }
+.check input { margin-top: .15rem; accent-color: var(--red); }
+.check.is-invalid { color: var(--orange); }
+
+.reg__done { padding: 2rem 1.6rem 1.6rem; text-align: center; }
+.reg__done h2 { margin: .4rem 0; }
+.reg__done p { margin: 0 0 1rem; color: var(--ink-soft); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1130px) {
+  .stats { margin-left: 1.5rem; margin-right: 1.5rem; }
+}
+@media (max-width: 900px) {
+  /* 3 + 2, като долният ред е центриран */
+  .stats { row-gap: .6rem; }
+  .stat { flex: 0 0 33.33%; }
+  .stat + .stat { border-left: 0; }
+  .perks { grid-template-columns: repeat(2, 1fr); }
+  .cozy { grid-template-columns: 1fr; gap: 1rem; }
+  .cozy__mug { order: 0; width: min(170px, 45vw); margin: 0 auto; }
+  .where { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  /* Менюто: и четирите чушки се събират в ширината на екрана */
+  .topbar { padding: .3rem .4rem; justify-content: center; }
+  .topbar__brand { display: none; }
+  .topbar__nav { width: 100%; justify-content: space-between; gap: 0; }
+  .chili--sm { --w: min(130px, calc((100vw - .8rem) / 4)); flex: none; }
+  .chili--sm .chili__label { font-size: max(10px, calc(var(--w) * .115)); left: 15%; right: 4%; }
+  .chili--lg { --w: 250px; }
+
+  /* Hero */
+  .hero { padding-top: .5rem; }
+  .hero__meta { gap: .5rem; margin-bottom: 1.3rem; }
+  .chip { padding: .4rem .75rem .45rem; font-size: .85rem; border-radius: 12px; }
+  .chip span { font-size: .6rem; }
+  .stuck { width: 100px; }
+  .stuck--2, .stuck--3 { display: none; }
+  .flyer { width: 90px; }
+
+  /* Секции — по-малко празно място */
+  .section { padding: 3.2rem 1.1rem; }
+  .section__lead { margin-bottom: 1.8rem; font-size: 1rem; }
+  .stats { margin-left: 1rem; margin-right: 1rem; padding: 1.4rem .5rem 1rem; }
+  .stat { padding: .4rem .3rem; }
+  .stat span { font-size: .7rem; letter-spacing: .08em; }
+
+  /* Картите на дните: номер вляво, текст вдясно — по-компактно */
+  .day-card { display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; align-items: start; padding: 1.6rem 1.2rem 1.3rem; }
+  .day-card__num { grid-row: span 3; font-size: 2.8rem; }
+  .day-card .card__day { margin-top: .1rem; }
+  .day-card h3, .day-card p { grid-column: 2; }
+  .cards--center .day-card:nth-child(n) { transform: none; }
+
+  .perk { padding: 1.3rem .7rem 1.1rem; }
+  .perk b { font-size: 1.1rem; }
+  .perk small { font-size: .85rem; }
+
+  .rules li { padding: 1rem 1rem 1rem 3.8rem; }
+  .rules li::after { left: .9rem; }
+
+  /* Лога по две на ред */
+  .logos { gap: .7rem; }
+  .logo-ph { min-width: 0; flex: 0 1 calc(50% - .35rem); padding: .7rem .8rem; font-size: .85rem; }
+  .logo-ph svg, .logo-ph__img { width: 34px; height: 34px; }
+  .logos--big .logo-ph { flex: 0 1 auto; }
+
+  /* Прозорецът за регистрация */
+  .row { grid-template-columns: 1fr; }
+  .reg__head { padding: 1.1rem 1.1rem 0; }
+  .reg__head h2 { font-size: 1.35rem; }
+  .reg__form { padding: 1rem 1.1rem 1.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
