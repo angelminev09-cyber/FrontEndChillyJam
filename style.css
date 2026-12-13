@@ -18,7 +18,7 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  font-family: "Rubik", system-ui, sans-serif;
+  font-family: "Nunito", system-ui, sans-serif;
   color: var(--ink);
   background:
     radial-gradient(ellipse 80% 45% at 50% 115%, rgba(226, 85, 12, .28), transparent 70%),
@@ -57,7 +57,7 @@ main, .topbar, .footer { position: relative; z-index: 1; }
 }
 
 .topbar__brand {
-  font-family: "Pacifico", "Rubik", cursive;
+  font-family: "Pacifico", "Nunito", cursive;
   font-size: 1.45rem;
   color: var(--red);
   text-decoration: none;
@@ -338,8 +338,8 @@ main, .topbar, .footer { position: relative; z-index: 1; }
 .stat + .stat { border-left: 2px dashed rgba(255, 255, 255, .35); }
 .stat b {
   display: block;
-  font-family: "Fredoka", "Rubik", sans-serif;
-  font-weight: 700;
+  font-family: "Nunito", sans-serif;
+  font-weight: 900;
   font-size: clamp(2.2rem, 4.8vw, 3.1rem);
   line-height: 1;
   text-shadow: 0 3px 0 rgba(80, 0, 20, .35);
@@ -381,9 +381,9 @@ main, .topbar, .footer { position: relative; z-index: 1; }
 }
 .countdown__num {
   display: block;
-  font-family: "Fredoka", "Rubik", sans-serif;
+  font-family: "Nunito", sans-serif;
+  font-weight: 900;
   font-size: clamp(2rem, 5.5vw, 3rem);
-  font-weight: 700;
   color: var(--red);
   font-variant-numeric: tabular-nums;
   line-height: 1;
@@ -413,7 +413,7 @@ main, .topbar, .footer { position: relative; z-index: 1; }
 /* Заглавия в духа на логото: скрипт, червено, сняг отгоре и леден отблясък */
 .section__title {
   text-align: center;
-  font-family: "Pacifico", "Rubik", cursive;
+  font-family: "Pacifico", "Nunito", cursive;
   font-weight: 400;
   font-size: clamp(2.2rem, 5vw, 3.3rem);
   line-height: 1.35;
@@ -510,8 +510,8 @@ main, .topbar, .footer { position: relative; z-index: 1; }
 /* Голям номер на деня — като ледено кубче с червена цифра */
 .day-card { padding-top: 2.2rem; overflow: visible; }
 .day-card__num {
-  font-family: "Fredoka", "Rubik", sans-serif;
-  font-weight: 700;
+  font-family: "Nunito", sans-serif;
+  font-weight: 900;
   font-size: 3.8rem;
   line-height: .9;
   color: var(--red);
@@ -553,7 +553,7 @@ main, .topbar, .footer { position: relative; z-index: 1; }
 .perk:hover { transform: translateY(-4px) rotate(0); }
 .perk b {
   display: block;
-  font-family: "Pacifico", "Rubik", cursive;
+  font-family: "Pacifico", "Nunito", cursive;
   font-weight: 400;
   font-size: 1.35rem;
   line-height: 1.35;
@@ -595,7 +595,7 @@ main, .topbar, .footer { position: relative; z-index: 1; }
 .where__info { padding: 1.8rem 1.6rem; }
 .where__info h3 {
   margin: 0 0 .3rem;
-  font-family: "Pacifico", "Rubik", cursive;
+  font-family: "Pacifico", "Nunito", cursive;
   font-weight: 400;
   font-size: 1.7rem;
   color: var(--red);
@@ -716,7 +716,7 @@ main, .topbar, .footer { position: relative; z-index: 1; }
 }
 .footer__name {
   margin: .4rem 0 0;
-  font-family: "Pacifico", "Rubik", cursive;
+  font-family: "Pacifico", "Nunito", cursive;
   font-size: 1.25rem;
   color: var(--red);
 }
@@ -753,7 +753,7 @@ main, .topbar, .footer { position: relative; z-index: 1; }
 .reg__head { display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 1.6rem 0; }
 .reg__head h2, .reg__done h2 {
   margin: 0;
-  font-family: "Pacifico", "Rubik", cursive;
+  font-family: "Pacifico", "Nunito", cursive;
   font-weight: 400;
   font-size: 1.7rem;
   line-height: 1.35;
@@ -779,7 +779,7 @@ main, .topbar, .footer { position: relative; z-index: 1; }
 .field input, .field select, .field textarea {
   width: 100%;
   padding: .65rem .8rem;
-  font: 400 1rem "Rubik", system-ui, sans-serif;
+  font: 400 1rem "Nunito", system-ui, sans-serif;
   color: var(--ink);
   background: rgba(255, 255, 255, .95);
   border: 2px solid var(--ice-2);
