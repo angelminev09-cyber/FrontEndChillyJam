@@ -1,10 +1,10 @@
-// ===== Настройки =====
+
 const JAM_START = new Date("2027-02-05T15:00:00");
 const JAM_END = new Date("2027-02-07T16:00:00");
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// ===== Обратно броене =====
+//  Обратно броене
 (function countdown() {
   const nums = {
     d: document.querySelector('[data-unit="d"]'),
@@ -36,7 +36,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
   setInterval(tick, 1000);
 })();
 
-// ===== Всеки бутон-чушка завършва с отхапване =====
+// Хапане
 function bite(btn) {
   return new Promise((resolve) => {
     if (btn.classList.contains("is-bitten")) return resolve();
@@ -56,14 +56,13 @@ function bite(btn) {
         setTimeout(() => c.remove(), 750);
       }
     }
-    // колко дълго се вижда отхапаната чушка, преди да продължим
     setTimeout(resolve, reduceMotion ? 300 : 900);
   });
 }
 
 document.querySelectorAll("a.chili").forEach((link) => {
   link.addEventListener("click", async (e) => {
-    if (e.ctrlKey || e.metaKey || e.shiftKey) return; // отваряне в нов таб — без анимация
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return; // отваряне в нов таб без анимация
     e.preventDefault();
     const href = link.getAttribute("href");
     await bite(link);
@@ -76,13 +75,13 @@ document.querySelectorAll("a.chili").forEach((link) => {
   });
 });
 
-// Ако потребителят се върне с бутона „Назад", чушката да е цяла
+
 window.addEventListener("pageshow", () => {
   document.querySelectorAll(".chili.is-bitten").forEach((el) => el.classList.remove("is-bitten"));
 });
 
-// ===== Прозорец за регистрация =====
-// Само фронтенд: тук бекендът ще изпраща данните (виж коментара в submit).
+// Прозорец за регистрация
+// Само фронтенд няма шанс и да се пробвам с бакенд).
 (function registration() {
   const dlg = document.getElementById("reg");
   const forms = [...dlg.querySelectorAll("form")];
@@ -93,7 +92,8 @@ window.addEventListener("pageshow", () => {
     forms.forEach((f) => (f.hidden = false));
   }
 
-  // Горещата чушка: отхапване → отваря прозореца
+  // Горещата чушка
+  //Отваря прозореца
   document.querySelectorAll("[data-open-reg]").forEach((btn) =>
     btn.addEventListener("click", async () => {
       await bite(btn);
@@ -103,7 +103,7 @@ window.addEventListener("pageshow", () => {
     })
   );
 
-  // Затваряне: × веднага, чушката „Затвори" — след отхапване
+  // Затваряне
   dlg.querySelectorAll("[data-close]").forEach((b) =>
     b.addEventListener("click", async () => {
       if (b.classList.contains("chili")) await bite(b);
@@ -148,12 +148,11 @@ window.addEventListener("pageshow", () => {
   });
 })();
 
-// ===== Чушки, които от време на време изскачат от преспата =====
+//Чушки, които от време на време изскачат от преспата
 (function flyingChilies() {
   if (reduceMotion) return;
   const hero = document.querySelector(".hero");
   const layer = document.querySelector(".hero__flyers");
-  // само цели чушки — отхапаните са за анимацията при клик
   const pics = ["ButtonChiliIdle.png", "ButtonChiliHot.png", "PressedChili.png"];
   let heroVisible = true;
 
@@ -170,7 +169,6 @@ window.addEventListener("pageshow", () => {
     layer.appendChild(img);
 
     const size = img.offsetWidth || 120;
-    // изскача от преспата, прави дъга и пада обратно
     const x0 = Math.random() * (W - size);
     const dir = x0 > W / 2 ? -1 : 1;
     const dx = dir * (120 + Math.random() * 260);
@@ -196,10 +194,10 @@ window.addEventListener("pageshow", () => {
   })();
 })();
 
-// ===== Карта: без интернет остава нарисуваната =====
+// Карта: няма домейнче така че остава нарисуваната
 if (!navigator.onLine) document.querySelector(".map iframe")?.remove();
 
-// ===== Фон: падащи снежинки и чушки (рисунките) =====
+// Фон: падащи снежинки и чушки
 (function weather() {
   if (reduceMotion) return;
   const cv = document.getElementById("weather");
@@ -213,7 +211,7 @@ if (!navigator.onLine) document.querySelector(".map iframe")?.remove();
   let W, H, items = [];
 
   function make(anywhere) {
-    const isChili = Math.random() < 0.3;           // ~1 чушка на 3 снежинки
+    const isChili = Math.random() < 0.3; //1 чушка на 3 снежинки
     const size = (isChili ? 22 + Math.random() * 18 : 16 + Math.random() * 22) * dpr;
     return {
       img: isChili ? chiliImg : flakeImg,
