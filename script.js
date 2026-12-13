@@ -199,70 +199,65 @@ window.addEventListener("pageshow", () => {
 // ===== Карта: без интернет остава нарисуваната =====
 if (!navigator.onLine) document.querySelector(".map iframe")?.remove();
 
-// ===== Сняг отгоре, жарава отдолу =====
+// ===== Фон: падащи снежинки и чушки (рисунките) =====
 (function weather() {
   if (reduceMotion) return;
   const cv = document.getElementById("weather");
   const ctx = cv.getContext("2d");
-  let W, H, flakes, embers;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  const load = (src) => { const i = new Image(); i.src = src; return i; };
+  const flakeImg = load("SnowflakeChilliIcon.png");
+  const chiliImg = load("ChilliIcon.png");
+
+  let W, H, items = [];
+
+  function make(anywhere) {
+    const isChili = Math.random() < 0.3;           // ~1 чушка на 3 снежинки
+    const size = (isChili ? 22 + Math.random() * 18 : 16 + Math.random() * 22) * dpr;
+    return {
+      img: isChili ? chiliImg : flakeImg,
+      size,
+      x: Math.random() * W,
+      y: anywhere ? Math.random() * H : -size,
+      vy: (0.25 + Math.random() * 0.55) * dpr * (size / (30 * dpr)),  // по-големите падат по-бързо
+      sway: Math.random() * Math.PI * 2,
+      swaySpeed: 0.006 + Math.random() * 0.01,
+      rot: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * (isChili ? 0.02 : 0.012),
+      alpha: isChili ? 0.6 + Math.random() * 0.25 : 0.4 + Math.random() * 0.35,
+    };
+  }
 
   function resize() {
     W = cv.width = innerWidth * dpr;
     H = cv.height = innerHeight * dpr;
-    const n = Math.round((innerWidth * innerHeight) / 14000);
-    flakes = Array.from({ length: n }, () => newFlake(true));
-    embers = Array.from({ length: Math.round(n / 4) }, () => newEmber(true));
-  }
-  function newFlake(anywhere) {
-    return {
-      x: Math.random() * W,
-      y: anywhere ? Math.random() * H : -10,
-      r: (1 + Math.random() * 3) * dpr,
-      vy: (0.3 + Math.random() * 0.9) * dpr,
-      sway: Math.random() * Math.PI * 2,
-    };
-  }
-  function newEmber(anywhere) {
-    return {
-      x: Math.random() * W,
-      y: anywhere ? H - Math.random() * H * 0.35 : H + 10,
-      r: (1 + Math.random() * 2) * dpr,
-      vy: (0.4 + Math.random() * 0.8) * dpr,
-      sway: Math.random() * Math.PI * 2,
-    };
+    const n = Math.max(10, Math.round((innerWidth * innerHeight) / 32000));
+    items = Array.from({ length: n }, () => make(true));
   }
 
   function frame() {
     ctx.clearRect(0, 0, W, H);
-    for (const f of flakes) {
-      f.sway += 0.01;
-      f.y += f.vy;
-      f.x += Math.sin(f.sway) * 0.4 * dpr;
-      if (f.y > H + 10) Object.assign(f, newFlake(false));
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(255,255,255,.95)";
-      ctx.shadowColor = "rgba(120,170,220,.8)";
-      ctx.shadowBlur = 4 * dpr;
-      ctx.fill();
+    for (const p of items) {
+      p.sway += p.swaySpeed;
+      p.y += p.vy;
+      p.x += Math.sin(p.sway) * 0.5 * dpr;
+      p.rot += p.spin;
+      if (p.y > H + p.size) Object.assign(p, make(false));
+      if (!p.img.complete || !p.img.naturalWidth) continue;
+      const h = p.size * (p.img.naturalHeight / p.img.naturalWidth);
+      ctx.save();
+      ctx.globalAlpha = p.alpha;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.drawImage(p.img, -p.size / 2, -h / 2, p.size, h);
+      ctx.restore();
     }
-    ctx.shadowBlur = 0;
-    for (const e of embers) {
-      e.sway += 0.03;
-      e.y -= e.vy;
-      e.x += Math.sin(e.sway) * 0.6 * dpr;
-      const life = (e.y - H * 0.6) / (H * 0.4); // гасне нагоре
-      if (life <= 0) { Object.assign(e, newEmber(false)); continue; }
-      ctx.beginPath();
-      ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${226 + Math.random() * 29 | 0},${70 + Math.random() * 60 | 0},20,${Math.min(1, life) * 0.8})`;
-      ctx.fill();
-    }
-    requestAnimationFrame(frame);
+    if (!document.hidden) requestAnimationFrame(frame);
   }
 
   addEventListener("resize", resize);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) requestAnimationFrame(frame); });
   resize();
   frame();
 })();

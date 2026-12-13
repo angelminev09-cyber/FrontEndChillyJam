@@ -57,7 +57,7 @@ main, .topbar, .footer { position: relative; z-index: 1; }
 }
 
 .topbar__brand {
-  font-family: "Russo One", "Rubik", sans-serif;
+  font-family: "Pacifico", "Rubik", cursive;
   font-size: 1.45rem;
   color: var(--red);
   text-decoration: none;
@@ -413,10 +413,10 @@ main, .topbar, .footer { position: relative; z-index: 1; }
 /* Заглавия в духа на логото: скрипт, червено, сняг отгоре и леден отблясък */
 .section__title {
   text-align: center;
-  font-family: "Russo One", "Rubik", sans-serif;
+  font-family: "Pacifico", "Rubik", cursive;
   font-weight: 400;
-  font-size: clamp(2rem, 4.6vw, 3rem);
-  line-height: 1.1;
+  font-size: clamp(2.2rem, 5vw, 3.3rem);
+  line-height: 1.35;
   margin: 0 0 .6rem;
   color: var(--red);
   text-shadow:
@@ -553,10 +553,10 @@ main, .topbar, .footer { position: relative; z-index: 1; }
 .perk:hover { transform: translateY(-4px) rotate(0); }
 .perk b {
   display: block;
-  font-family: "Russo One", "Rubik", sans-serif;
+  font-family: "Pacifico", "Rubik", cursive;
   font-weight: 400;
   font-size: 1.35rem;
-  line-height: 1.1;
+  line-height: 1.35;
   color: var(--red);
   text-shadow: 0 -2px 0 #fff, 2px 3px 0 rgba(147, 195, 234, .7);
 }
@@ -595,7 +595,7 @@ main, .topbar, .footer { position: relative; z-index: 1; }
 .where__info { padding: 1.8rem 1.6rem; }
 .where__info h3 {
   margin: 0 0 .3rem;
-  font-family: "Russo One", "Rubik", sans-serif;
+  font-family: "Pacifico", "Rubik", cursive;
   font-weight: 400;
   font-size: 1.7rem;
   color: var(--red);
@@ -716,7 +716,7 @@ main, .topbar, .footer { position: relative; z-index: 1; }
 }
 .footer__name {
   margin: .4rem 0 0;
-  font-family: "Russo One", "Rubik", sans-serif;
+  font-family: "Pacifico", "Rubik", cursive;
   font-size: 1.25rem;
   color: var(--red);
 }
@@ -731,6 +731,7 @@ main, .topbar, .footer { position: relative; z-index: 1; }
 .footer__contact { margin: 2rem 0 .6rem; }
 .footer a { color: var(--red); font-weight: 700; text-decoration: none; }
 .footer a:hover { text-decoration: underline; }
+
 
 /* ---------- Прозорец за регистрация ---------- */
 .reg {
@@ -752,10 +753,10 @@ main, .topbar, .footer { position: relative; z-index: 1; }
 .reg__head { display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 1.6rem 0; }
 .reg__head h2, .reg__done h2 {
   margin: 0;
-  font-family: "Russo One", "Rubik", sans-serif;
+  font-family: "Pacifico", "Rubik", cursive;
   font-weight: 400;
   font-size: 1.7rem;
-  line-height: 1.1;
+  line-height: 1.35;
   color: var(--red);
   text-shadow: 0 -2px 0 #fff, 2px 3px 0 rgba(147, 195, 234, .7);
 }
@@ -868,4 +869,24 @@ main, .topbar, .footer { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
+}
+
+/* Ръкавички, закачени под червената лента с числата — оставени да съхнат */
+.mittens {
+  position: absolute;
+  top: calc(100% - 24px);      /* примката е закачена за ръба на лентата */
+  right: 7%;
+  width: 160px;
+  z-index: -1;                 /* връвчицата минава зад лентата */
+  transform-origin: 50% 8%;
+  filter: drop-shadow(0 12px 14px rgba(142, 10, 46, .22));
+  animation: mittens-swing 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes mittens-swing {
+  0%, 100% { transform: rotate(-5deg); }
+  50%      { transform: rotate(5deg); }
+}
+@media (max-width: 760px) {
+  .mittens { width: 95px; right: 5%; top: calc(100% - 14px); }
 }
