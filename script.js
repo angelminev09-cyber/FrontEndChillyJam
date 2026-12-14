@@ -56,7 +56,7 @@ function bite(btn) {
         setTimeout(() => c.remove(), 750);
       }
     }
-    setTimeout(resolve, reduceMotion ? 300 : 900);
+    setTimeout(resolve, reduceMotion ? 120 : 350);
   });
 }
 
