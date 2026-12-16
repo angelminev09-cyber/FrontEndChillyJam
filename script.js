@@ -56,7 +56,7 @@ function bite(btn) {
         setTimeout(() => c.remove(), 750);
       }
     }
-    setTimeout(resolve, reduceMotion ? 120 : 350);
+    setTimeout(resolve, reduceMotion ? 0 : 80);
   });
 }
 
@@ -99,19 +99,9 @@ window.addEventListener("pageshow", () => {
       await bite(btn);
       showForm();
       dlg.showModal();
-      btn.classList.remove("is-bitten");
+      setTimeout(() => btn.classList.remove("is-bitten"), 700);
     })
   );
-
-  // Затваряне
-  dlg.querySelectorAll("[data-close]").forEach((b) =>
-    b.addEventListener("click", async () => {
-      if (b.classList.contains("chili")) await bite(b);
-      dlg.close();
-      b.classList.remove("is-bitten");
-    })
-  );
-  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
 
   forms.forEach((form) => {
     form.noValidate = true; // показваме собствени грешки, без балончетата на браузъра
@@ -147,6 +137,61 @@ window.addEventListener("pageshow", () => {
     });
   });
 })();
+
+// Регламент и Отборите — отварят се в отделни прозорци
+document.querySelectorAll("[data-open-dlg]").forEach((opener) =>
+  opener.addEventListener("click", async (e) => {
+    e.preventDefault();
+    const target = document.getElementById(opener.dataset.openDlg);
+    if (!target) return;
+    if (opener.classList.contains("chili")) await bite(opener);
+    if (target.id === "teams") renderTeams();
+    target.showModal();
+    setTimeout(() => opener.classList.remove("is-bitten"), 700);
+  })
+);
+
+// Затваряне на всички прозорци: бутоните и кликът извън прозореца
+document.querySelectorAll("dialog").forEach((d) => {
+  d.querySelectorAll("[data-close]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      if (b.classList.contains("chili")) await bite(b);
+      d.close();
+      b.classList.remove("is-bitten");
+    })
+  );
+  d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
+});
+
+// TODO (бекенд): напълни списъка, напр.
+// const TEAMS = await fetch("/api/teams").then((r) => r.json());
+// Формат: [{ name: "Люти чушки", school: "ТУЕС", members: 4 }, ...]
+let TEAMS = [];
+
+function renderTeams() {
+  const list = document.getElementById("teamsList");
+  const count = document.getElementById("teamsCount");
+  const empty = document.getElementById("teamsEmpty");
+  list.replaceChildren(
+    ...TEAMS.map((t, i) => {
+      const li = document.createElement("li");
+      li.className = "team";
+      const num = document.createElement("span");
+      num.className = "team__num";
+      num.textContent = i + 1;
+      const name = document.createElement("b");
+      name.textContent = t.name;
+      const meta = document.createElement("span");
+      meta.className = "team__meta";
+      meta.textContent = [t.school, t.members && t.members + " души"].filter(Boolean).join(" · ");
+      li.append(num, name, meta);
+      return li;
+    })
+  );
+  empty.hidden = TEAMS.length > 0;
+  count.hidden = TEAMS.length === 0;
+  count.textContent = "Записани отбори: " + TEAMS.length;
+}
 
 //Чушки, които от време на време изскачат от преспата
 (function flyingChilies() {

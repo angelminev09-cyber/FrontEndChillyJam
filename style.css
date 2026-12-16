@@ -705,7 +705,7 @@ main, .topbar, .footer { position: relative; z-index: 1; }
   font-weight: 500;
   background: rgba(255, 255, 255, .82);
 }
-.footer::before {                       /* снежна преспа над долната част */
+.footer::before {                     
   content: "";
   position: absolute;
   left: 0; right: 0; bottom: 100%;
@@ -800,14 +800,49 @@ main, .topbar, .footer { position: relative; z-index: 1; }
 .reg__done h2 { margin: .4rem 0; }
 .reg__done p { margin: 0 0 1rem; color: var(--ink-soft); }
 
+/* ---------- Регламент и Отборите ---------- */
+.hero__more { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.2rem; margin-top: -.4rem; }
+.hero__more .chili { --w: 200px; }
+
+.reg--wide { width: min(720px, calc(100vw - 24px)); }
+.reg__body { padding: 1rem 1.6rem 1.8rem; color: var(--ink-soft); line-height: 1.6; }
+.reg__body h3 { margin: 1.2rem 0 .3rem; font-size: 1.05rem; font-weight: 800; color: var(--ink); }
+.reg__body h3:first-child { margin-top: .2rem; }
+.reg__body p { margin: 0 0 .6rem; }
+.reg__body ul { margin: 0 0 .6rem; padding-left: 1.2rem; }
+
+.teams { display: grid; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+.teams:empty { display: none; }
+.teams__count { margin: 0 0 .8rem; font-weight: 700; color: var(--ink); }
+.teams__count[hidden], .teams__empty[hidden] { display: none; }
+.team {
+  display: grid; grid-template-columns: auto 1fr; column-gap: .9rem; align-items: center;
+  padding: .7rem 1rem; border-radius: 16px;
+  background: rgba(255, 255, 255, .85); border: 2px solid var(--ice-2);
+}
+.team__num {
+  grid-row: span 2; display: grid; place-items: center;
+  width: 2.2rem; height: 2.2rem; border-radius: 50%;
+  font-weight: 900; color: #fff; background: var(--red);
+}
+.team b { color: var(--ink); font-weight: 800; }
+.team__meta { font-size: .85rem; }
+.teams__empty { margin: .5rem 0; padding: 1.4rem; text-align: center; font-weight: 700; border: 2px dashed var(--ice-2); border-radius: 16px; }
+
+@media (max-width: 760px) {
+  .hero__more { gap: .3rem .6rem; }
+  .hero__more .chili { --w: min(150px, 42vw); }
+  .reg__body { padding: .8rem 1.1rem 1.4rem; }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1130px) {
   .stats { margin-left: 1.5rem; margin-right: 1.5rem; }
 }
 @media (max-width: 900px) {
-  /* 3 + 2, като долният ред е центриран */
+  /* 2 + 2 */
   .stats { row-gap: .6rem; }
-  .stat { flex: 0 0 33.33%; }
+  .stat { flex: 0 0 50%; }
   .stat + .stat { border-left: 0; }
   .perks { grid-template-columns: repeat(2, 1fr); }
   .cozy { grid-template-columns: 1fr; gap: 1rem; }
@@ -848,8 +883,7 @@ main, .topbar, .footer { position: relative; z-index: 1; }
 
   .perk { padding: 1.3rem .7rem 1.1rem; }
   .perk b { font-size: 1.1rem; }
-  .perk small { font-size: .85rem; }
-
+  .perk small { font-size: .85rem; } 
   .rules li { padding: 1rem 1rem 1rem 3.8rem; }
   .rules li::after { left: .9rem; }
 
@@ -874,10 +908,10 @@ main, .topbar, .footer { position: relative; z-index: 1; }
 /* Ръкавички, закачени под червената лента с числата — оставени да съхнат */
 .mittens {
   position: absolute;
-  top: calc(100% - 24px);      /* примката е закачена за ръба на лентата */
+  top: calc(100% - 24px);   
   right: 7%;
   width: 160px;
-  z-index: -1;                 /* връвчицата минава зад лентата */
+  z-index: -1;                 
   transform-origin: 50% 8%;
   filter: drop-shadow(0 12px 14px rgba(142, 10, 46, .22));
   animation: mittens-swing 4.5s ease-in-out infinite;

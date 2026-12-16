@@ -99,6 +99,27 @@
         </span>
         <span class="chili__label">Регистрирай отбор</span>
       </button>
+
+      <div class="hero__more">
+        <button type="button" class="chili chili--md" data-open-dlg="rules">
+          <span class="chili__imgs" aria-hidden="true">
+            <img class="s-idle" src="ButtonChiliIdle.png" alt="">
+            <img class="s-hover" src="BeforeBittenChiliButton.png" alt="">
+            <img class="s-press" src="PressedChili.png" alt="">
+            <img class="s-bitten" src="ButtonChiliBittenPressed.png" alt="">
+          </span>
+          <span class="chili__label">Регламент</span>
+        </button>
+        <button type="button" class="chili chili--md" data-open-dlg="teams">
+          <span class="chili__imgs" aria-hidden="true">
+            <img class="s-idle" src="ButtonChiliIdle.png" alt="">
+            <img class="s-hover" src="BeforeBittenChiliButton.png" alt="">
+            <img class="s-press" src="PressedChili.png" alt="">
+            <img class="s-bitten" src="ButtonChiliBittenPressed.png" alt="">
+          </span>
+          <span class="chili__label">Отборите</span>
+        </button>
+      </div>
     </section>
 
     <!-- ===== Числата ===== -->
@@ -108,7 +129,6 @@
       <div class="stat"><b>2–5</b><span>души в отбор</span></div>
       <div class="stat"><b>~40</b><span>отбора</span></div>
       <div class="stat"><b>6–12</b><span>ментори</span></div>
-      <div class="stat"><b>4</b><span>в журито</span></div>
     </section>
 
     <!-- ===== Как протича ===== -->
@@ -199,7 +219,7 @@
     </section>
 
     <!-- ===== Правила ===== -->
-    <section class="section" id="rules">
+    <section class="section" id="pravila">
       <h2 class="section__title">Правила</h2>
       <ol class="rules">
         <li><strong>Играта се прави по време на джама.</strong> Можеш да ползваш готови енджини, библиотеки и шаблони — но не и предварително направена игра.</li>
@@ -233,7 +253,7 @@
       <div class="logo-ph"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#4a8fc7"/><text x="20" y="25" text-anchor="middle" font-family="Arial" font-weight="700" font-size="11" fill="#fff">ТУЕС</text></svg><div>ТУЕС<small>примерно лого</small></div></div>
       <div class="logo-ph"><img class="logo-ph__img" src="AtanasoffCat.png" alt=""><div>Atanasoff__</div></div>
     </div>
-    <p class="footer__contact">Въпроси? <a href="mailto:chilliyjam@gmail.com">chilliyjam@gmail.com</a> · <a href="#rules">Регламент</a> · <a href="https://www.instagram.com/chilly._jam/" target="_blank" rel="noopener">Instagram</a></p>
+    <p class="footer__contact">Въпроси? <a href="mailto:chilliyjam@gmail.com">chilliyjam@gmail.com</a> · <a href="#rules" data-open-dlg="rules">Регламент</a> · <a href="https://www.instagram.com/chilly._jam/" target="_blank" rel="noopener">Instagram</a></p>
     <p class="footer__name">ChillyJam 2027</p>
   </footer>
 
@@ -283,6 +303,42 @@
         </span>
         <span class="chili__label">Затвори</span>
       </button>
+    </div>
+  </dialog>
+
+  <!-- ===== Регламент (текстът е временен placeholder) ===== -->
+  <dialog id="rules" class="reg reg--wide" aria-labelledby="rulesTitle">
+    <div class="reg__head">
+      <h2 id="rulesTitle">Регламент</h2>
+      <button type="button" class="reg__x" data-close aria-label="Затвори">×</button>
+    </div>
+    <div class="reg__body">
+      <h3>1. Lorem ipsum</h3>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      <h3>2. Dolor sit amet</h3>
+      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      <ul>
+        <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+        <li>Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</li>
+        <li>Nemo enim ipsam voluptatem quia voluptas sit aspernatur.</li>
+      </ul>
+      <h3>3. Consectetur</h3>
+      <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+      <h3>4. Adipiscing elit</h3>
+      <p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p>
+    </div>
+  </dialog>
+
+  <!-- ===== Записани отбори (списъкът се пълни от бекенда) ===== -->
+  <dialog id="teams" class="reg reg--wide" aria-labelledby="teamsTitle">
+    <div class="reg__head">
+      <h2 id="teamsTitle">Отборите</h2>
+      <button type="button" class="reg__x" data-close aria-label="Затвори">×</button>
+    </div>
+    <div class="reg__body">
+      <p class="teams__count" id="teamsCount"></p>
+      <ul class="teams" id="teamsList"></ul>
+      <p class="teams__empty" id="teamsEmpty">Все още няма записани отбори. Бъди първият!</p>
     </div>
   </dialog>
 
