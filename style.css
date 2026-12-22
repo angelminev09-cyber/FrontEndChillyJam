@@ -462,38 +462,6 @@ main, .topbar, .footer { position: relative; z-index: 1; }
 .card { transition: transform .25s; }
 .card:hover { transform: translateY(-6px) rotate(-.5deg); }
 
-/* Правила */
-.rules {
-  list-style: none;
-  counter-reset: rule;
-  max-width: 760px;
-  margin: 2rem auto 0;
-  padding: 0;
-  display: grid;
-  gap: 1.1rem;
-}
-.rules li {
-  counter-increment: rule;
-  position: relative;
-  padding: 1.2rem 1.4rem 1.2rem 4.6rem;
-  line-height: 1.55;
-  color: var(--ink-soft);
-}
-.rules li strong { color: var(--ink); }
-.rules li::after {
-  content: counter(rule);
-  position: absolute;
-  left: 1.2rem; top: 50%;
-  transform: translateY(-50%);
-  width: 2.4rem; height: 2.4rem;
-  display: grid; place-items: center;
-  border-radius: 50%;
-  font-weight: 900;
-  color: #fff;
-  background: radial-gradient(circle at 35% 30%, #ff5a78, var(--red) 55%, var(--red-deep));
-  box-shadow: 0 4px 10px rgba(212, 15, 60, .35);
-}
-
 .chili--md { --w: 230px; }
 
 /* Ден върху картата в „Как протича" */
@@ -676,7 +644,7 @@ main, .topbar, .footer { position: relative; z-index: 1; }
 .logos--big svg { width: 48px; height: 48px; }
 
 /* Заскрежени панели със „сняг" отгоре, като на логото */
-.card, .rules li, .where__info, .faq details, .logo-ph {
+.card, .where__info, .faq details, .logo-ph {
   position: relative;
   background: rgba(255, 255, 255, .72);
   backdrop-filter: blur(8px);
@@ -804,8 +772,6 @@ html:has(dialog[open]) { overflow: hidden; }
 .reg__done p { margin: 0 0 1rem; color: var(--ink-soft); }
 
 /* ---------- Регламент и Отборите ---------- */
-.hero__more { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.2rem; margin-top: -.4rem; }
-.hero__more .chili { --w: 200px; }
 
 .reg--wide { width: min(720px, calc(100vw - 24px)); }
 .reg__body { padding: 1rem 1.6rem 1.8rem; color: var(--ink-soft); line-height: 1.6; }
@@ -833,14 +799,14 @@ html:has(dialog[open]) { overflow: hidden; }
 .teams__empty { margin: .5rem 0; padding: 1.4rem; text-align: center; font-weight: 700; border: 2px dashed var(--ice-2); border-radius: 16px; }
 
 @media (max-width: 760px) {
-  .hero__more { gap: .3rem .6rem; }
-  .hero__more .chili { --w: min(150px, 42vw); }
   .reg__body { padding: .8rem 1.1rem 1.4rem; }
 }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1130px) {
   .stats { margin-left: 1.5rem; margin-right: 1.5rem; }
+  .topbar { padding: .25rem 1rem; }
+  .chili--sm { --w: 118px; }
 }
 @media (max-width: 900px) {
   /* 2 + 2 */
@@ -853,11 +819,12 @@ html:has(dialog[open]) { overflow: hidden; }
   .where { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
-  /* Менюто: и четирите чушки се събират в ширината на екрана */
+  /* Менюто: шестте чушки в два реда по три */
+  .section { scroll-margin-top: 120px; }
   .topbar { padding: .3rem .4rem; justify-content: center; }
   .topbar__brand { display: none; }
-  .topbar__nav { width: 100%; justify-content: space-between; gap: 0; }
-  .chili--sm { --w: min(130px, calc((100vw - .8rem) / 4)); flex: none; }
+  .topbar__nav { width: 100%; flex-wrap: wrap; justify-content: space-around; gap: 0; }
+  .chili--sm { --w: min(118px, calc((100vw - .8rem) / 3)); flex: none; margin: -.35rem 0; }
   .chili--sm .chili__label { font-size: max(10px, calc(var(--w) * .115)); left: 15%; right: 4%; }
   .chili--lg { --w: 250px; }
 
@@ -887,8 +854,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .perk { padding: 1.3rem .7rem 1.1rem; }
   .perk b { font-size: 1.1rem; }
   .perk small { font-size: .85rem; } 
-  .rules li { padding: 1rem 1rem 1rem 3.8rem; }
-  .rules li::after { left: .9rem; }
 
   /* Лога по две на ред */
   .logos { gap: .7rem; }
